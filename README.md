@@ -11,7 +11,7 @@ https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://eco.mt
 
 <img src="スクリーンショット%202026-12-31%20133818.png" alt="スクリーンショット1" width="100%">
 <img src="スクリーンショット%202026-12-31%20133907.png" alt="スクリーンショット2" width="100%">
-find onionボタンを押してください
+find orionボタンを押してください
 
 <img src="スクリーンショット%202026-12-31%20135739.png" alt="スクリーンショット3" width="100%">
 
