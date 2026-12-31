@@ -38,6 +38,13 @@
     background:none;border:1px solid rgba(154,165,207,.35);border-radius:999px;padding:6px 12px;cursor:pointer;transition:opacity .2s ease;}
   .snd.off{opacity:.6;}
   #dist,#poem{position:absolute;left:0;right:0;top:56px;text-align:center;padding:0 24px;}
+  #poem{opacity:1;transition:opacity 2.8s ease;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 100%);
+    -webkit-mask-size:100% 100%;mask-size:100% 100%;}
+  #poem.sugar-out{opacity:0;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 38%,transparent 100%);
+    mask-image:linear-gradient(to bottom,transparent 0%,#000 38%,transparent 100%);}
+  #p1.fade,#poem #p2.fade{transition:opacity 2.8s ease;}
   #distNum{display:block;font-size:calc(clamp(36px,10.5vw,58px) * .8);color:var(--line);font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(245,225,170,.3);}
   #distSub{display:block;margin-top:6px;font-size:clamp(17px,4.5vw,20px);color:var(--dim);}
   #poem p{margin:0;}
@@ -49,7 +56,7 @@
   #p3{margin:0;font-size:clamp(20px,5.4vw,25px);line-height:1.55;color:var(--line);text-shadow:0 0 22px rgba(245,225,170,.22);}
   #p3.orion-end{color:#f4b6c8;text-shadow:0 0 22px rgba(244,150,180,.4);}
   #bottom .fade:not(.on){display:none;}
-  @media (prefers-reduced-motion:reduce){.fade{transition-duration:.01s;}}
+  @media (prefers-reduced-motion:reduce){.fade,#poem,#p1.fade,#poem #p2.fade{transition-duration:.01s;}}
   @media (pointer: fine) {
     h1 { font-size: calc(clamp(44px,13vw,84px) * .8); }
     #greet { font-size: calc(clamp(19px,5vw,23px) * .8); }
@@ -481,7 +488,13 @@
         at('hd', .1, () => dist.classList.remove('on'));
         at('t1', 1.4, () => { p1.textContent = 'Tonight, look south for Orion.'; p1.classList.add('on', 'orion-line'); });
         at('t2', 6.2, () => { p2.textContent = 'Some of this light left its star hundreds of years ago.'; p2.classList.add('on'); });
-        at('t3', 10.4, () => { p3.textContent = 'Far apart, yet together in our eyes.'; p3.classList.add('on', 'orion-end'); });
+        at('t3', 10.4, () => {
+          p1.classList.remove('on');
+          p2.classList.remove('on');
+          $('#poem').classList.add('sugar-out');
+          p3.textContent = 'Far apart, yet together in our eyes.';
+          p3.classList.add('on', 'orion-end');
+        });
         at('nx', 13.2, () => showNext('Once more'));
         break;
       }
@@ -527,6 +540,7 @@
       [p1, p2, p3].forEach(el => el.classList.remove('on'));
       p1.classList.remove('orion-line');
       p3.classList.remove('orion-end');
+      $('#poem').classList.remove('sugar-out');
       p3.innerHTML = 'Even if only in appearance,<br>that we can feel them side by side<br>may itself be a kind of salvation.';
       resetLight(); nextAmb = 0; setState('sky');
     }
