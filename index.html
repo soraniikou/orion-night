@@ -469,8 +469,9 @@
         if (tt > 2) ambient(t, 2.8, .45);
         at('hd', .1, () => dist.classList.remove('on'));
         at('t1', 1.4, () => { p1.textContent = 'Tonight, look south for Orion.'; p1.classList.add('on', 'orion-line'); });
-        at('t3', 4.5, () => { p3.textContent = 'Far apart, yet together in our eyes.'; p3.classList.add('on'); });
-        at('nx', 6.8, () => showNext('Once more'));
+        at('t2', 6.2, () => { p2.textContent = 'Some of this light left its star hundreds of years ago.'; p2.classList.add('on'); });
+        at('t3', 10.4, () => { p3.textContent = 'Far apart, yet together in our eyes.'; p3.classList.add('on'); });
+        at('nx', 13.2, () => showNext('Once more'));
         break;
       }
     }
