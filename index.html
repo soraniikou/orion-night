@@ -75,7 +75,7 @@
     <p id="greet"></p>
     <p class="lead">Two lights, impossibly far apart.<br>Let's place them side by side.</p>
     <button id="start" class="btn" type="button">Begin</button>
-    <p class="note">Click and drag the light to bring it closer.</p>
+    <p class="note">Click Saturn and drag it to the Moon.</p>
   </section>
   <div id="dist" class="fade" aria-live="off"><span id="distNum"></span><span id="distSub"></span></div>
   <div id="poem"><p id="p1" class="fade"></p><p id="p2" class="fade"></p></div>
@@ -122,8 +122,8 @@
     (M >= 9 && M <= 11) ? 'An autumn sky is waiting.' : 'A winter sky is waiting.';
   distSub.textContent = `From Earth to ${CFG.FAR_NAME}`;
   $('.note').textContent = TOUCH
-    ? 'Touch and slide the light to bring it closer.'
-    : 'Click and drag the light to bring it closer.';
+    ? 'Touch Saturn and slide it to the Moon.'
+    : 'Click Saturn and drag it to the Moon.';
 
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const easeIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -437,13 +437,12 @@
         }
         drawSky(clamp(tt / 1.2));
         drawHintRing(t, clamp(tt / 1.2));
-        at('hint', .3, () => setHint(TOUCH ? 'Touch and slide the light closer' : 'Click and drag the light closer'));
+        at('hint', .3, () => setHint(TOUCH ? 'Touch Saturn and slide it to the Moon' : 'Click Saturn and drag it to the Moon'));
         break;
 
       case 'snap':
         settle(dt); drawSky(1);
-        at('a', .6, () => setHint('Side by side.'));
-        at('b', 2.8, () => showNext('Look from the side'));
+        at('b', 1.8, () => showNext('Look from the side'));
         break;
 
       case 'side': {
