@@ -45,6 +45,19 @@
   #p3{margin:0;font-size:clamp(20px,5.4vw,25px);line-height:1.55;color:var(--line);text-shadow:0 0 22px rgba(245,225,170,.22);}
   #bottom .fade:not(.on){display:none;}
   @media (prefers-reduced-motion:reduce){.fade{transition-duration:.01s;}}
+  @media (pointer: fine) {
+    h1 { font-size: calc(clamp(44px,13vw,84px) * .8); }
+    #greet { font-size: calc(clamp(19px,5vw,23px) * .8); }
+    .lead { font-size: calc(clamp(20px,5.2vw,24px) * .8); }
+    .note, .snd { font-size: 13px; }
+    .btn { font-size: 16px; }
+    #distNum { font-size: calc(clamp(36px,10.5vw,58px) * .8); }
+    #distSub { font-size: calc(clamp(17px,4.5vw,20px) * .8); }
+    #p1 { font-size: calc(clamp(24px,6.6vw,38px) * .8); }
+    #poem #p2 { font-size: calc(clamp(18px,4.8vw,22px) * .8); }
+    #hint { font-size: calc(clamp(17px,4.6vw,21px) * .8); }
+    #p3 { font-size: calc(clamp(20px,5.4vw,25px) * .8); }
+  }
 </style>
 </head>
 <body>
@@ -243,10 +256,6 @@
   function drawMoon(x, y, r, gm = 1) {
     glow(x, y, r * 4.2 * gm, '190,208,255', .2);
     ball(x, y, r, '#ffffff', '#c7d0ee');
-    ctx.fillStyle = 'rgba(110,124,168,.28)';
-    [[-.35, -.15, .32, .26], [.2, .25, .28, .22], [.28, -.3, .18, .16]].forEach(([a, b, w, h]) => {
-      ctx.beginPath(); ctx.ellipse(x + a * r, y + b * r, w * r, h * r, .4, 0, Math.PI * 2); ctx.fill();
-    });
   }
   function drawSaturn(x, y, r, gm = 1) {
     glow(x, y, r * 6 * gm, '235,205,140', .26);
