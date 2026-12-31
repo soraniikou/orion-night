@@ -3,6 +3,7 @@
 月にどんな想いをはせますか？
 
 一年間　頑張ったご自身へ　何をしてあげたいでっすか？
+人は　願いを託す
 
 （参照）暦計算室ウェブサイト ：「今日のほしぞら 」
 https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://eco.mtk.nao.ac.jp/cgi-bin/koyomi/skymap.cgi&ved=2ahUKEwjv5MCnkYuXAxUbUOsIHcI8IpEQFnoECB0QAQ&usg=AOvVaw1MFYaPysIjmNjjaNzO7Nxi
