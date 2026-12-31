@@ -38,7 +38,7 @@
     background:none;border:1px solid rgba(154,165,207,.35);border-radius:999px;padding:6px 12px;cursor:pointer;transition:opacity .2s ease;}
   .snd.off{opacity:.6;}
   #dist,#poem{position:absolute;left:0;right:0;top:56px;text-align:center;padding:0 24px;}
-  #distNum{display:block;font-size:clamp(36px,10.5vw,58px);color:var(--line);font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(245,225,170,.3);}
+  #distNum{display:block;font-size:calc(clamp(36px,10.5vw,58px) * .8);color:var(--line);font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(245,225,170,.3);}
   #distSub{display:block;margin-top:6px;font-size:clamp(17px,4.5vw,20px);color:var(--dim);}
   #poem p{margin:0;}
   #p1{font-size:clamp(24px,6.6vw,38px);line-height:1.35;font-weight:500;color:var(--line);text-shadow:0 0 24px rgba(245,225,170,.25);}
@@ -47,6 +47,7 @@
   #bottom{position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 28px 4px;text-align:center;}
   #hint{margin:0;font-size:clamp(17px,4.6vw,21px);letter-spacing:.03em;line-height:1.55;transition-duration:.7s;}
   #p3{margin:0;font-size:clamp(20px,5.4vw,25px);line-height:1.55;color:var(--line);text-shadow:0 0 22px rgba(245,225,170,.22);}
+  #p3.orion-end{color:#f4b6c8;text-shadow:0 0 22px rgba(244,150,180,.4);}
   #bottom .fade:not(.on){display:none;}
   @media (prefers-reduced-motion:reduce){.fade{transition-duration:.01s;}}
   @media (pointer: fine) {
@@ -57,7 +58,7 @@
     .btn { font-size: 16px; }
     #start { font-size: 11.2px; padding: 7.7px 22.4px; }
     #next.once { font-size: 12.8px; padding: 8.8px 25.6px; }
-    #distNum { font-size: calc(clamp(36px,10.5vw,58px) * .8); }
+    #distNum { font-size: calc(clamp(36px,10.5vw,58px) * .64); }
     #distSub { font-size: calc(clamp(17px,4.5vw,20px) * .8); }
     #p1 { font-size: calc(clamp(24px,6.6vw,38px) * .8); }
     #p1.orion-line { font-size: calc(clamp(24px,6.6vw,38px) * .64); }
@@ -480,7 +481,7 @@
         at('hd', .1, () => dist.classList.remove('on'));
         at('t1', 1.4, () => { p1.textContent = 'Tonight, look south for Orion.'; p1.classList.add('on', 'orion-line'); });
         at('t2', 6.2, () => { p2.textContent = 'Some of this light left its star hundreds of years ago.'; p2.classList.add('on'); });
-        at('t3', 10.4, () => { p3.textContent = 'Far apart, yet together in our eyes.'; p3.classList.add('on'); });
+        at('t3', 10.4, () => { p3.textContent = 'Far apart, yet together in our eyes.'; p3.classList.add('on', 'orion-end'); });
         at('nx', 13.2, () => showNext('Once more'));
         break;
       }
@@ -525,6 +526,7 @@
     } else if (state === 'orion') {
       [p1, p2, p3].forEach(el => el.classList.remove('on'));
       p1.classList.remove('orion-line');
+      p3.classList.remove('orion-end');
       p3.innerHTML = 'Even if only in appearance,<br>that we can feel them side by side<br>may itself be a kind of salvation.';
       resetLight(); nextAmb = 0; setState('sky');
     }
