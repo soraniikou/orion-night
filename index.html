@@ -8,83 +8,42 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    color-scheme: dark;
-    --sky:#070b1f;
-    --ink:#e9ecfa;
-    --dim:#9aa5cf;
-    --gold:#e6c88a;
-    --line:#f5e9c8;
-    box-sizing:border-box;
-    padding-top:env(safe-area-inset-top,0px);
-    padding-bottom:env(safe-area-inset-bottom,0px);
-  }
-  :root[data-theme="dark"]{ --sky:#070b1f; }
-  html{ height:100%; scroll-padding-top:env(safe-area-inset-top,0px); background:var(--sky); }
-  body{
-    margin:0; height:100%; overflow:hidden; background:var(--sky); color:var(--ink);
+  :root{color-scheme:dark;--sky:#070b1f;--ink:#e9ecfa;--dim:#9aa5cf;--gold:#e6c88a;--line:#f5e9c8;box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
+  html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--sky);}
+  body{margin:0;height:100%;overflow:hidden;background:var(--sky);color:var(--ink);
     font-family:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;
-    -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none;
-  }
-  canvas{ position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
-
-  .layer{
-    position:fixed; inset:0; z-index:2; pointer-events:none;
-    padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
-  }
-  .fade{ opacity:0; transition:opacity 1.4s ease; }
-  .fade.on{ opacity:1; }
-
-  .pane{
-    position:absolute; left:0; right:0; top:0; bottom:0;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; padding:0 28px; gap:0;
-  }
-  .pane.on{ pointer-events:auto; }
-  h1{
-    margin:0 0 22px; font-weight:500; font-size:clamp(44px,13vw,84px); line-height:1.05;
-    letter-spacing:.04em; color:var(--line);
-    text-shadow:0 0 28px rgba(245,225,170,.35);
-  }
-  .lead{ margin:0 0 40px; font-size:clamp(20px,5.2vw,24px); line-height:1.65; letter-spacing:.02em; color:var(--ink); }
-  .note{ margin-top:22px; font-size:16px; letter-spacing:.04em; color:var(--dim); }
-
-  .btn{
-    font:inherit; font-size:20px; font-weight:500; letter-spacing:.1em; padding:11px 32px 11px calc(32px + .1em);
-    color:var(--line); background:rgba(245,233,200,.06);
-    border:1px solid rgba(230,200,138,.7); border-radius:999px; cursor:pointer;
-    transition:opacity 1.4s ease, background .25s ease, transform .15s ease;
-  }
-  .btn:hover{ background:rgba(245,233,200,.14); }
-  .btn:active{ transform:scale(.97); }
-  .btn:focus-visible, .snd:focus-visible{ outline:2px solid var(--gold); outline-offset:4px; }
-  .btn.fade{ pointer-events:none; }
-  .btn.fade.on{ pointer-events:auto; }
-
-  .snd{
-    position:absolute; top:calc(env(safe-area-inset-top,0px) + 12px); right:calc(env(safe-area-inset-right,0px) + 14px);
-    pointer-events:auto; font:inherit; font-size:16px; letter-spacing:.05em; color:var(--dim);
-    background:none; border:1px solid rgba(154,165,207,.35); border-radius:999px; padding:6px 12px; cursor:pointer;
-  }
-
-  #dist, #poem{ position:absolute; left:0; right:0; top:56px; text-align:center; padding:0 24px; }
-  #distNum{ display:block; font-size:clamp(36px,10.5vw,58px); letter-spacing:.02em; color:var(--line); font-variant-numeric:tabular-nums; text-shadow:0 0 22px rgba(245,225,170,.3); }
-  #distSub{ display:block; margin-top:6px; font-size:clamp(17px,4.5vw,20px); letter-spacing:.05em; color:var(--dim); }
-
-  #poem p{ margin:0; }
-  #p1{ font-size:clamp(24px,6.6vw,38px); line-height:1.35; letter-spacing:.01em; font-weight:500; color:var(--line); text-shadow:0 0 24px rgba(245,225,170,.25); }
-  #p2{ margin-top:16px !important; font-size:clamp(18px,4.8vw,22px); line-height:1.55; letter-spacing:.01em; color:var(--dim); transition-delay:0s; }
-
-  #bottom{
-    position:absolute; left:0; right:0; bottom:32px;
-    display:flex; flex-direction:column; align-items:center; gap:22px; padding:0 28px; text-align:center;
-  }
-  #hint{ margin:0; min-height:1.8em; font-size:clamp(19px,5.2vw,23px); letter-spacing:.03em; line-height:1.55; color:var(--ink); transition-duration:.7s; }
-  #p3{ margin:0; font-size:clamp(20px,5.4vw,25px); line-height:1.55; letter-spacing:.02em; color:var(--line); text-shadow:0 0 22px rgba(245,225,170,.22); }
-
-  @media (prefers-reduced-motion: reduce){
-    .fade{ transition-duration:.01s; }
-  }
+    -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;}
+  .layer{position:fixed;inset:0;z-index:2;pointer-events:none;
+    padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);}
+  .fade{opacity:0;transition:opacity 1.4s ease;}
+  .fade.on{opacity:1;}
+  .pane{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 28px;}
+  .pane.on{pointer-events:auto;}
+  h1{margin:0 0 22px;font-weight:500;font-size:clamp(44px,13vw,84px);line-height:1.05;letter-spacing:.04em;color:var(--line);text-shadow:0 0 28px rgba(245,225,170,.35);}
+  #greet{margin:0 0 18px;font-size:clamp(19px,5vw,23px);color:var(--gold);}
+  .lead{margin:0 0 40px;font-size:clamp(20px,5.2vw,24px);line-height:1.65;letter-spacing:.02em;}
+  .note{margin-top:22px;font-size:16px;letter-spacing:.04em;color:var(--dim);}
+  .btn{font:inherit;font-size:20px;font-weight:500;letter-spacing:.08em;padding:11px 32px;color:var(--line);background:rgba(245,233,200,.06);
+    border:1px solid rgba(230,200,138,.7);border-radius:999px;cursor:pointer;transition:opacity 1.4s ease,background .25s ease,transform .15s ease;}
+  .btn:hover{background:rgba(245,233,200,.14);}
+  .btn:active{transform:scale(.97);}
+  .btn:focus-visible,.snd:focus-visible{outline:2px solid var(--gold);outline-offset:4px;}
+  .btn.fade{pointer-events:none;}
+  .btn.fade.on{pointer-events:auto;}
+  .snd{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 14px);pointer-events:auto;font:inherit;font-size:16px;color:var(--dim);
+    background:none;border:1px solid rgba(154,165,207,.35);border-radius:999px;padding:6px 12px;cursor:pointer;}
+  #dist,#poem{position:absolute;left:0;right:0;top:56px;text-align:center;padding:0 24px;}
+  #distNum{display:block;font-size:clamp(36px,10.5vw,58px);color:var(--line);font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(245,225,170,.3);}
+  #distSub{display:block;margin-top:6px;font-size:clamp(17px,4.5vw,20px);color:var(--dim);}
+  #poem p{margin:0;}
+  #p1{font-size:clamp(24px,6.6vw,38px);line-height:1.35;font-weight:500;color:var(--line);text-shadow:0 0 24px rgba(245,225,170,.25);}
+  #poem #p2{margin-top:16px;font-size:clamp(18px,4.8vw,22px);line-height:1.55;color:var(--dim);}
+  #bottom{position:absolute;left:0;right:0;bottom:32px;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 28px;text-align:center;}
+  #hint{margin:0;min-height:1.8em;font-size:clamp(19px,5.2vw,23px);letter-spacing:.03em;line-height:1.55;transition-duration:.7s;}
+  #p3{margin:0;font-size:clamp(20px,5.4vw,25px);line-height:1.55;color:var(--line);text-shadow:0 0 22px rgba(245,225,170,.22);}
+  @media (prefers-reduced-motion:reduce){.fade{transition-duration:.01s;}}
 </style>
 </head>
 <body>
@@ -92,24 +51,15 @@
 
 <div class="layer">
   <button id="snd" class="snd" type="button" aria-pressed="true">Sound on</button>
-
   <section id="intro" class="pane fade on">
     <h1>The Best Seat</h1>
+    <p id="greet"></p>
     <p class="lead">Two lights, impossibly far apart.<br>Let's place them side by side.</p>
     <button id="start" class="btn" type="button">Begin</button>
     <p class="note">Sound on. About 4 minutes.<br>Drag the light on the sky to bring it closer.</p>
   </section>
-
-  <div id="dist" class="fade" aria-live="off">
-    <span id="distNum">353,000 km</span>
-    <span id="distSub"></span>
-  </div>
-
-  <div id="poem">
-    <p id="p1" class="fade">Earth, the best seat in the house,<br>erases a distance of 1.2 billion kilometers.</p>
-    <p id="p2" class="fade">Even light needs over an hour to cross that distance.<br>Yet our eyes join the two in an instant.</p>
-  </div>
-
+  <div id="dist" class="fade" aria-live="off"><span id="distNum"></span><span id="distSub"></span></div>
+  <div id="poem"><p id="p1" class="fade"></p><p id="p2" class="fade"></p></div>
   <div id="bottom">
     <p id="hint" class="fade" aria-live="polite"></p>
     <p id="p3" class="fade">Even if only in appearance,<br>that we can feel them side by side<br>may itself be a kind of salvation.</p>
@@ -119,20 +69,25 @@
 
 <script>
 (() => {
-  /* ===== 設定：ここを書き換えると数字や名前が変わります ===== */
+  /* ===== 日付（確認用：URLの最後に ?date=2027-01-01 を付けると、その日の表示になります） ===== */
+  const q = new URLSearchParams(location.search).get('date');
+  let TODAY = q ? new Date(q + 'T12:00:00') : new Date();
+  if (isNaN(TODAY)) TODAY = new Date();
+  const Y = TODAY.getFullYear(), M = TODAY.getMonth() + 1, D = TODAY.getDate();
+  // 木星と火星の年越しの幕は、この冬（2026/12/25〜2027/1/15）だけ
+  const SEASON = (Y === 2026 && M === 12 && D >= 25) || (Y === 2027 && M === 1 && D <= 15);
+  const EVE = M === 12 && D === 31;
+
   const CFG = {
     NEAR_NAME: 'Moon',
     FAR_NAME:  'Saturn',
-    FAR_KM:    1.2e9,   // 遠いほうの光までの距離（km）
-    RATIO:     3400     // 近い光と遠い光の距離の比
+    FAR_KM:    SEASON ? 1.4e9 : 1.2e9,  // 土星までの距離（km）
+    RATIO:     SEASON ? 3600 : 3400     // 月との距離の比
   };
-  /* ========================================================== */
 
   const NEAR_KM = CFG.FAR_KM / CFG.RATIO;
   const LIGHT_MIN = Math.round(CFG.FAR_KM / 299792.458 / 60);
-  const MIN_TEXT = `about ${LIGHT_MIN} minutes`;
-  const HOUR_TEXT = LIGHT_MIN >= 60 ? 'over an hour' : MIN_TEXT;
-  const FAR_TEXT = CFG.FAR_KM >= 1e9 ? (CFG.FAR_KM / 1e9).toFixed(1) + ' billion' : Math.round(CFG.FAR_KM / 1e6) + ' million';
+  const FAR_TEXT = (CFG.FAR_KM / 1e9).toFixed(1) + ' billion';
 
   const $ = s => document.querySelector(s);
   const cv = $('#c'), ctx = cv.getContext('2d');
@@ -141,10 +96,24 @@
   const p1 = $('#p1'), p2 = $('#p2'), p3 = $('#p3'), sndBtn = $('#snd');
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 文言をCFGに合わせる
-  p1.innerHTML = `Earth, the best seat in the house,<br>erases a distance of ${FAR_TEXT} kilometers.`;
-  p2.innerHTML = `Even light needs ${HOUR_TEXT} to cross that distance.<br>Yet our eyes join the two in an instant.`;
+  $('#greet').textContent =
+    EVE ? `It's the last night of ${Y}.` :
+    (M === 1 && D <= 7) ? `Happy New Year. Welcome to ${Y}.` :
+    M === 12 ? 'Another year is almost full.' :
+    (M >= 3 && M <= 5) ? 'A spring sky is waiting.' :
+    (M >= 6 && M <= 8) ? 'A summer sky is waiting.' :
+    (M >= 9 && M <= 11) ? 'An autumn sky is waiting.' : 'A winter sky is waiting.';
   distSub.textContent = `From Earth to ${CFG.FAR_NAME}`;
+
+  function skyPoem() {
+    p1.innerHTML = `Earth, the best seat in the house,<br>erases a distance of ${FAR_TEXT} kilometers.`;
+    p2.innerHTML = `Even light needs over an hour to cross that distance.<br>Yet our eyes join the two in an instant.`;
+  }
+  function newPoem() {
+    p1.textContent = 'Hello, new one.';
+    p2.innerHTML = 'Mars and Jupiter are about 550 million km apart.<br>Tonight, they share the same eastern sky.';
+  }
+  skyPoem();
 
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const easeIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -152,17 +121,16 @@
   const FONT = '"Cormorant Garamond","Iowan Old Style",Georgia,serif';
 
   /* ---------- 画面サイズ・配置 ---------- */
-  let W, H, dpr, u, R, rr, snapDist, startDist, bgGrad;
+  let W, H, u, R, rr, snapDist, startDist, bgGrad;
+  let state = 'intro';
   const P = {};
-  const stars = [];
-  for (let i = 0; i < 170; i++) {
-    stars.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.1 + .3,
-                 p: Math.random() * 6.28, s: .5 + Math.random() * 1.5, a: .25 + Math.random() * .55 });
-  }
-  let S = { x: 0, y: 0 }, T = { x: 0, y: 0 };
+  const stars = Array.from({ length: 170 }, () => ({
+    x: Math.random(), y: Math.random(), r: Math.random() * 1.1 + .3,
+    p: Math.random() * 6.28, s: .5 + Math.random() * 1.5, a: .25 + Math.random() * .55 }));
+  let S = { x: 0, y: 0 }, T = { x: 0, y: 0 }, prevS = { x: 0, y: 0 }, stepAcc = 0;
 
   function layout() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth; H = window.innerHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -175,15 +143,16 @@
     startDist = Math.hypot(P.satStart.x - P.moon.x, P.satStart.y - P.moon.y);
     bgGrad = ctx.createLinearGradient(0, 0, 0, H);
     bgGrad.addColorStop(0, '#04061a'); bgGrad.addColorStop(.55, '#0a1030'); bgGrad.addColorStop(1, '#19224e');
-    if (state === 'intro' || state === 'sky') { S = { ...P.satStart }; T = { ...P.satStart }; }
-    else { S = { ...P.satFinal }; T = { ...P.satFinal }; }
+    const atStart = state === 'intro' || state === 'sky' || state === 'new';
+    S = { ...(atStart ? P.satStart : P.satFinal) }; T = { ...S };
   }
+  function resetLight() { S = { ...P.satStart }; T = { ...S }; prevS = { ...S }; stepAcc = 0; }
 
   /* ---------- 音（ウィンドベル） ---------- */
-  const PENT = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51, 1567.98]; // C major pentatonic
-  const PARTIALS = [[1, 1, 4.6], [2.76, .34, 2.4], [5.4, .13, 1.3], [8.93, .05, .6]]; // ratio, amp, decay(s)
+  const PENT = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51, 1567.98];
+  const PARTIALS = [[1, 1, 4.6], [2.76, .34, 2.4], [5.4, .13, 1.3], [8.93, .05, .6]];
   let ac = null, master = null, dryBus = null, rvNode = null, soundOn = true, audioReady = false;
-  let nextAmb = 0, lastIdx = 4, stepAcc = 0, prevS = { x: 0, y: 0 };
+  let nextAmb = 0, lastIdx = 4;
 
   function makeReverb() {
     const len = Math.floor(ac.sampleRate * 2.8);
@@ -195,7 +164,7 @@
     const cn = ac.createConvolver(); cn.buffer = buf; return cn;
   }
   function initAudio() {
-    if (audioReady) { ac.resume && ac.resume(); return; }
+    if (audioReady) { ac.resume(); return; }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     try {
@@ -208,10 +177,9 @@
       const wet = ac.createGain(); wet.gain.value = .55;
       rvNode.connect(wet); wet.connect(master);
       audioReady = true;
-      ac.resume && ac.resume();
+      ac.resume();
     } catch (e) { audioReady = false; }
   }
-  // やさしい金属の響き：非整数倍音 + 長い余韻 + 小さなリバーブ
   function chime(freq, vel = 1, delay = 0) {
     if (!audioReady || !soundOn) return;
     const t0 = ac.currentTime + delay;
@@ -225,7 +193,7 @@
     PARTIALS.forEach(([ratio, amp, dec], i) => {
       const f = freq * ratio; if (f > 16000) return;
       [0, 1].forEach(k => {
-        if (k === 1 && i > 0) return;        // 基音だけ少しずらして重ね、ゆらぎを出す
+        if (k === 1 && i > 0) return;
         const o = ac.createOscillator(); o.type = 'sine';
         o.frequency.value = f * (k ? 1.0035 : 1);
         const g = ac.createGain();
@@ -244,12 +212,11 @@
   function ambient(t, interval, vel) {
     if (t >= nextAmb) { if (nextAmb > 0) randomChime(vel); nextAmb = t + interval * (.7 + Math.random() * .6); }
   }
-
   sndBtn.addEventListener('click', () => {
     soundOn = !soundOn;
     sndBtn.textContent = soundOn ? 'Sound on' : 'Sound off';
     sndBtn.setAttribute('aria-pressed', String(soundOn));
-    if (audioReady) master.gain.setTargetAtTime(soundOn ? 1 : 0, ac.currentTime, .1);
+    if (audioReady) { master.gain.setTargetAtTime(soundOn ? 1 : 0, ac.currentTime, .1); if (soundOn) ac.resume(); }
   });
   document.addEventListener('visibilitychange', () => {
     if (!audioReady) return;
@@ -259,31 +226,41 @@
   /* ---------- 描画部品 ---------- */
   function glow(x, y, r, c, a) {
     const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, `rgba(${c[0]},${c[1]},${c[2]},${a})`);
-    g.addColorStop(1, `rgba(${c[0]},${c[1]},${c[2]},0)`);
+    g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(1, `rgba(${c},0)`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+  function ball(x, y, r, light, dark) {
+    const g = ctx.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r);
+    g.addColorStop(0, light); g.addColorStop(1, dark);
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
   }
   function drawMoon(x, y, r, gm = 1) {
-    glow(x, y, r * 4.2 * gm, [190, 208, 255], .2);
-    const g = ctx.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r);
-    g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#c7d0ee');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-    ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip();
+    glow(x, y, r * 4.2 * gm, '190,208,255', .2);
+    ball(x, y, r, '#ffffff', '#c7d0ee');
     ctx.fillStyle = 'rgba(110,124,168,.28)';
     [[-.35, -.15, .32, .26], [.2, .25, .28, .22], [.28, -.3, .18, .16]].forEach(([a, b, w, h]) => {
       ctx.beginPath(); ctx.ellipse(x + a * r, y + b * r, w * r, h * r, .4, 0, Math.PI * 2); ctx.fill();
     });
-    ctx.restore();
   }
   function drawSaturn(x, y, r, gm = 1) {
-    glow(x, y, r * 6 * gm, [235, 205, 140], .26);
-    const lw = Math.max(1, r * .26), rot = -.32;
-    ctx.strokeStyle = 'rgba(230,200,138,.85)'; ctx.lineWidth = lw;
+    glow(x, y, r * 6 * gm, '235,205,140', .26);
+    const rot = -.32;
+    ctx.strokeStyle = 'rgba(230,200,138,.85)'; ctx.lineWidth = Math.max(1, r * .26);
     ctx.beginPath(); ctx.ellipse(x, y, r * 2.3, r * .75, rot, Math.PI, Math.PI * 2); ctx.stroke();
-    const g = ctx.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r);
-    g.addColorStop(0, '#fff3d0'); g.addColorStop(1, '#d9b46c');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    ball(x, y, r, '#fff3d0', '#d9b46c');
     ctx.beginPath(); ctx.ellipse(x, y, r * 2.3, r * .75, rot, 0, Math.PI); ctx.stroke();
+  }
+  function drawJupiter(x, y, r, gm = 1) {
+    glow(x, y, r * 4 * gm, '255,232,200', .24);
+    ball(x, y, r, '#fff7ea', '#d3b193');
+    ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip();
+    ctx.fillStyle = 'rgba(160,100,70,.35)';
+    [-.42, .22].forEach(k => ctx.fillRect(x - r, y + r * k, r * 2, r * .2));
+    ctx.restore();
+  }
+  function drawMars(x, y, r, gm = 1) {
+    glow(x, y, r * 6 * gm, '255,140,100', .3);
+    ball(x, y, r, '#ffc2a0', '#c95332');
   }
   function drawBg(t, mul) {
     ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
@@ -293,27 +270,34 @@
       ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2); ctx.fill();
     }
   }
+  function drawLink(bx, by, linkP, r0, r1) {
+    const m = P.moon, dx = bx - m.x, dy = by - m.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+    const x0 = m.x + ux * r0, y0 = m.y + uy * r0, x1 = bx - ux * r1, y1 = by - uy * r1;
+    ctx.strokeStyle = 'rgba(245,233,200,.8)'; ctx.lineWidth = 1.2;
+    ctx.shadowColor = 'rgba(245,225,170,.9)'; ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + (x1 - x0) * linkP, y0 + (y1 - y0) * linkP); ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
   function drawSky(a, linkP = 0, gm = 1) {
     ctx.save(); ctx.globalAlpha = a;
-    const m = P.moon;
-    drawMoon(m.x, m.y, R, gm);
+    drawMoon(P.moon.x, P.moon.y, R, gm);
     drawSaturn(S.x, S.y, rr, gm);
-    if (linkP > 0) {
-      const dx = S.x - m.x, dy = S.y - m.y, d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d;
-      const x0 = m.x + ux * R * 1.25, y0 = m.y + uy * R * 1.25;
-      const x1 = S.x - ux * rr * 3, y1 = S.y - uy * rr * 3;
-      ctx.strokeStyle = 'rgba(245,233,200,.8)'; ctx.lineWidth = 1.2;
-      ctx.shadowColor = 'rgba(245,225,170,.9)'; ctx.shadowBlur = 10;
-      ctx.beginPath(); ctx.moveTo(x0, y0);
-      ctx.lineTo(x0 + (x1 - x0) * linkP, y0 + (y1 - y0) * linkP); ctx.stroke();
-      ctx.shadowBlur = 0;
-    }
+    if (linkP > 0) drawLink(S.x, S.y, linkP, R * 1.25, rr * 3);
     ctx.restore();
   }
-  function label(txt, x, y, a = 1, align = 'center') {
-    ctx.save(); ctx.globalAlpha *= a;
+  function label(txt, x, y) {
+    ctx.save();
     ctx.font = `${Math.max(16, u * .046)}px ${FONT}`;
-    ctx.fillStyle = 'rgba(190,200,235,.85)'; ctx.textAlign = align; ctx.fillText(txt, x, y);
+    ctx.fillStyle = 'rgba(190,200,235,.85)'; ctx.textAlign = 'center'; ctx.fillText(txt, x, y);
+    ctx.restore();
+  }
+  function drawNew(a, linkP = 0, gm = 1) {
+    ctx.save(); ctx.globalAlpha = a;
+    drawJupiter(P.moon.x, P.moon.y, R * .7, gm);
+    drawMars(S.x, S.y, rr * .9, gm);
+    label('Jupiter', P.moon.x, P.moon.y + u * .13);
+    label('Mars', S.x, S.y + u * .09);
+    if (linkP > 0) drawLink(S.x, S.y, linkP, R, rr * 2);
     ctx.restore();
   }
   function drawSide(a, e, ph, pulse) {
@@ -323,47 +307,30 @@
     const mx = ex + u * .155, my = ey + (mx - ex) * slope;
     const startX = mx + u * .05;
     const sx = startX + (farX - startX) * e, sy = ey - (sx - ex) * slope;
-    // 視線
     ctx.strokeStyle = 'rgba(245,233,200,.2)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(farX + 10, ey + (farX + 10 - ex) * slope); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(farX + 10, ey - (farX + 10 - ex) * slope); ctx.stroke();
-    // 地球（エメラルドグリーン）
+    [1, -1].forEach(k => { ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(farX + 10, ey + k * (farX + 10 - ex) * slope); ctx.stroke(); });
     const earthR = u * .024;
-    glow(ex, ey, u * .08 * (1 + pulse * .8), [46, 168, 96], .26 + pulse * .28);
-    const eg = ctx.createRadialGradient(ex - earthR * .4, ey - earthR * .42, earthR * .12, ex, ey, earthR);
-    eg.addColorStop(0, '#6FCF97');
-    eg.addColorStop(.38, '#2EAA68');
-    eg.addColorStop(1, '#043D2E');
-    ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(ex, ey, earthR, 0, Math.PI * 2); ctx.fill();
-    // 月
+    glow(ex, ey, u * .08 * (1 + pulse * .8), '46,168,96', .26 + pulse * .28);
+    ball(ex, ey, earthR, '#6FCF97', '#043D2E');
     drawMoon(mx, my, u * .028);
-    // 遠い光
     drawSaturn(sx, sy, u * .02);
-    // 名前：地球の体に重ねず、近いときは互いに重ならない位置へ
-    const fontPx = Math.max(16, u * .046);
-    ctx.font = `${fontPx}px ${FONT}`;
+    ctx.font = `${Math.max(16, u * .046)}px ${FONT}`;
     const hereW = ctx.measureText('Here').width;
     const moonW = ctx.measureText(CFG.NEAR_NAME).width;
     const satW = ctx.measureText(CFG.FAR_NAME).width;
     const nameY = Math.max(ey, my) + u * .10;
-    const hereX = ex;
-    let moonX = mx;
-    if (moonX - moonW / 2 < hereX + hereW / 2 + 12) moonX = hereX + hereW / 2 + 12 + moonW / 2;
+    const moonX = Math.max(mx, ex + hereW / 2 + 12 + moonW / 2);
     const satNear = Math.hypot(sx - ex, sy - ey) < u * .34;
-    const satMinX = ex + earthR + satW / 2 + u * .08;
-    const satLabelX = satNear ? Math.max(sx, satMinX) : sx;
-    const satLabelY = satNear ? sy - u * .10 : sy - u * .06;
-    label('Here', hereX, nameY);
+    label('Here', ex, nameY);
     label(CFG.NEAR_NAME, moonX, nameY);
-    label(CFG.FAR_NAME, satLabelX, satLabelY);
-    // 光の旅
+    label(CFG.FAR_NAME, satNear ? Math.max(sx, ex + earthR + satW / 2 + u * .08) : sx, satNear ? sy - u * .10 : sy - u * .06);
     if (ph >= 0 && ph < 1) {
       const px = sx + (ex - sx) * ph, py = sy + (ey - sy) * ph;
       const tx = sx + (ex - sx) * Math.max(0, ph - .12), ty = sy + (ey - sy) * Math.max(0, ph - .12);
       const lg = ctx.createLinearGradient(tx, ty, px, py);
       lg.addColorStop(0, 'rgba(255,240,200,0)'); lg.addColorStop(1, 'rgba(255,240,200,.85)');
       ctx.strokeStyle = lg; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(px, py); ctx.stroke();
-      glow(px, py, 16, [255, 235, 180], .9);
+      glow(px, py, 16, '255,235,180', .9);
       ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px, py, 2.4, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
@@ -377,7 +344,6 @@
     hintTimer = setTimeout(() => { hint.textContent = txt; hint.classList.add('on'); }, 700);
   }
   function showNext(txt) { nextBtn.textContent = txt; nextBtn.classList.add('on'); }
-  function hideNext() { nextBtn.classList.remove('on'); }
   const fmtKm = v => {
     if (v >= 1e9) return (v / 1e9).toFixed(1) + ' billion km';
     if (v >= 1e6) { const x = v / 1e6; return (x >= 10 ? Math.round(x) : x.toFixed(1)) + ' million km'; }
@@ -385,68 +351,63 @@
   };
 
   /* ---------- 状態機械 ---------- */
-  let state = 'intro', stT0 = performance.now(), done = {}, dragging = false;
-  let tt = 0;
-  function setState(s) { state = s; stT0 = performance.now(); done = {}; }
+  let stT0 = performance.now(), done = {}, dragging = false, tt = 0, last = performance.now();
+  function setState(s) { state = s; stT0 = performance.now(); done = {}; tt = 0; }
   function at(key, time, fn) { if (!done[key] && tt >= time) { done[key] = 1; fn(); } }
 
-  layout();
+  // 光を指で近づける（土星と火星で共通）
+  function follow(dt, t) {
+    const k = 1 - Math.exp(-dt * 9);
+    S.x += (T.x - S.x) * k; S.y += (T.y - S.y) * k;
+    const d = Math.hypot(S.x - P.moon.x, S.y - P.moon.y);
+    const dn = clamp((d - snapDist) / (startDist - snapDist));
+    stepAcc += Math.hypot(S.x - prevS.x, S.y - prevS.y); prevS = { x: S.x, y: S.y };
+    if (dragging && stepAcc > u * .09) { stepAcc = 0; chime(PENT[clamp(Math.round((1 - dn) * 6 + Math.random() * 2), 0, 8)], .7); }
+    if (tt > 1.5) ambient(t, 4.5 - 2.5 * (1 - dn), .5);
+    return d < snapDist && tt > 1.2;
+  }
+  function settle(dt) {
+    const k = 1 - Math.exp(-dt * 4);
+    S.x += (P.satFinal.x - S.x) * k; S.y += (P.satFinal.y - S.y) * k;
+  }
 
   const PH0 = 12.5, PH_DUR = 3.6;
+  layout();
 
   function frame(now) {
     requestAnimationFrame(frame);
-    const dt = Math.min(.05, (now - frame.last) / 1000 || .016); frame.last = now;
+    const dt = clamp((now - last) / 1000, 0, .05); last = now;
     const t = now / 1000; tt = (now - stT0) / 1000;
-
     drawBg(t, state === 'side' ? .75 : 1);
 
     switch (state) {
-      case 'intro': break;
-
-      case 'sky': {
-        S.x += (T.x - S.x) * (1 - Math.exp(-dt * 9));
-        S.y += (T.y - S.y) * (1 - Math.exp(-dt * 9));
-        const d = Math.hypot(S.x - P.moon.x, S.y - P.moon.y);
-        const dn = clamp((d - snapDist) / (startDist - snapDist));
-        stepAcc += Math.hypot(S.x - prevS.x, S.y - prevS.y); prevS = { x: S.x, y: S.y };
-        if (dragging && stepAcc > u * .09) {
-          stepAcc = 0;
-          chime(PENT[clamp(Math.round((1 - dn) * 6 + Math.random() * 2), 0, 8)], .7);
+      case 'sky':
+        if (follow(dt, t)) {
+          dragging = false; setState('snap'); arp([3, 5, 7], .8); setHint('');
+          drawSky(1); break;
         }
-        if (tt > 1.5) ambient(t, 4.5 - 2.5 * (1 - dn), .5);
         drawSky(clamp(tt / 1.2));
         at('hint', .3, () => setHint('Drag the light closer, gently'));
-        if (d < snapDist && tt > 1.2) {
-          dragging = false; T = { ...P.satFinal };
-          setState('snap'); arp([3, 5, 7], .8); setHint('');
-        }
         break;
-      }
 
-      case 'snap': {
-        S.x += (P.satFinal.x - S.x) * (1 - Math.exp(-dt * 4));
-        S.y += (P.satFinal.y - S.y) * (1 - Math.exp(-dt * 4));
-        drawSky(1);
+      case 'snap':
+        settle(dt); drawSky(1);
         at('a', .6, () => setHint('Side by side.'));
         at('b', 2.8, () => showNext('Look from the side'));
         break;
-      }
 
       case 'side': {
         const skyA = 1 - clamp(tt / .9);
         if (skyA > 0) drawSky(skyA);
-        const sideA = clamp((tt - .6) / .9);
-        const p = clamp((tt - 1.8) / 6.5), e = easeIO(p);
-        const val = NEAR_KM * Math.pow(CFG.FAR_KM / NEAR_KM, e);
+        const e = easeIO(clamp((tt - 1.8) / 6.5));
         const ph = tt >= PH0 ? clamp((tt - PH0) / PH_DUR) : -1;
         const pulse = tt > PH0 + PH_DUR ? clamp(1 - (tt - PH0 - PH_DUR) / 1.2) : 0;
-        drawSide(sideA, e, ph, pulse);
-        distNum.textContent = fmtKm(val);
+        drawSide(clamp((tt - .6) / .9), e, ph, pulse);
+        distNum.textContent = fmtKm(NEAR_KM * Math.pow(CFG.FAR_KM / NEAR_KM, e));
         if (tt > 3) ambient(t, 3.6, .4);
         at('top', 1.2, () => dist.classList.add('on'));
         at('c1', 8.8, () => setHint(`About ${CFG.RATIO.toLocaleString('en-US')} times as far as the ${CFG.NEAR_NAME}.`));
-        at('c2', PH0 - .1, () => setHint(`Light takes ${MIN_TEXT} to reach us from here.`));
+        at('c2', PH0 - .1, () => setHint(`Light takes about ${LIGHT_MIN} minutes to reach us from here.`));
         at('ping', PH0 + PH_DUR, () => chime(PENT[8], 1));
         at('nx', PH0 + PH_DUR + 1.8, () => showNext('Look from Earth'));
         break;
@@ -455,10 +416,9 @@
       case 'back': {
         const sideA = 1 - clamp(tt / 1.2);
         if (sideA > 0) drawSide(sideA, 1, -1, 0);
-        const skyA = clamp((tt - .6) / 1.2);
         const linkP = tt >= 2.2 ? easeOut(clamp((tt - 2.2) / .5)) : 0;
         const gm = tt > 3 && !reduce ? 1 + .06 * Math.sin(t * 1.6) : 1;
-        drawSky(skyA, linkP, gm);
+        drawSky(clamp((tt - .6) / 1.2), linkP, gm);
         if (tt > 5) ambient(t, 2.0, .55);
         at('hd', .1, () => dist.classList.remove('on'));
         at('chord', 2.2, () => arp([8, 7, 5, 4, 3, 1, 0], .8, .2));
@@ -466,26 +426,60 @@
         at('p2', 8.0, () => p2.classList.add('on'));
         at('out', 14.0, () => { p1.classList.remove('on'); p2.classList.remove('on'); });
         at('p3', 15.5, () => p3.classList.add('on'));
-        at('nx', 21.0, () => showNext('Once more'));
+        at('nx', 21.0, () => showNext(SEASON ? (M === 12 ? 'Cross into the new year' : 'Welcome the new year') : 'Once more'));
         break;
       }
+
+      /* ---- 年越しの幕：古い光を見送る ---- */
+      case 'bye': {
+        const sink = easeIO(clamp((tt - 1) / 6));
+        ctx.save();
+        ctx.globalAlpha = 1 - clamp((tt - 4) / 3.5);
+        drawMoon(P.moon.x, P.moon.y, R);
+        drawSaturn(S.x, S.y + (H - S.y) * sink * .9, rr);
+        ctx.restore();
+        at('a', .5, () => { setHint(M === 12 ? 'Goodbye, old light.' : 'Goodbye, last year.'); arp([5, 3, 1, 0], .6, .6); });
+        at('b', 4.5, () => setHint(EVE && Y === 2026 ? 'Tonight in Tokyo, Saturn sets at 23:41.' : 'Thank you for this year.'));
+        at('c', 9, () => { resetLight(); nextAmb = 0; setState('new'); });
+        break;
+      }
+
+      /* ---- 新しい光を並べる ---- */
+      case 'new':
+        if (follow(dt, t)) {
+          dragging = false; setState('hello'); arp([0, 2, 4, 5, 7, 8], .8, .2); setHint('');
+          drawNew(1); break;
+        }
+        drawNew(clamp(tt / 2));
+        at('hint', 1, () => setHint('Now bring Mars beside Jupiter'));
+        break;
+
+      case 'hello':
+        settle(dt);
+        drawNew(1, easeOut(clamp((tt - .8) / .8)), reduce ? 1 : 1 + .06 * Math.sin(t * 1.6));
+        ambient(t, 2.2, .5);
+        at('p1', 1.2, () => { newPoem(); p1.classList.add('on'); });
+        at('p2', 4, () => p2.classList.add('on'));
+        at('h', 8, () => setHint('Step into the new year, a little lighter.'));
+        at('nx', 11, () => showNext('Once more'));
+        break;
     }
   }
-  frame.last = performance.now();
   requestAnimationFrame(frame);
 
   /* ---------- 操作 ---------- */
+  const canDrag = () => state === 'sky' || state === 'new';
   function ptr(e) {
     const rect = cv.getBoundingClientRect();
     const y = e.clientY - rect.top - (e.pointerType === 'touch' ? 56 : 0);
     return { x: clamp(e.clientX - rect.left, 16, W - 16), y: clamp(y, 16, H - 16) };
   }
   cv.addEventListener('pointerdown', e => {
-    if (state !== 'sky') return;
+    if (!canDrag()) return;
     dragging = true; try { cv.setPointerCapture(e.pointerId); } catch (_) {}
     T = ptr(e);
   });
-  cv.addEventListener('pointermove', e => { if (dragging && state === 'sky') T = ptr(e); });
+  cv.addEventListener('pointermove', e => { if (dragging && canDrag()) T = ptr(e); });
   const endDrag = () => { dragging = false; };
   cv.addEventListener('pointerup', endDrag);
   cv.addEventListener('pointercancel', endDrag);
@@ -493,23 +487,24 @@
   startBtn.addEventListener('click', () => {
     initAudio();
     intro.classList.remove('on');
-    S = { ...P.satStart }; T = { ...P.satStart }; prevS = { ...S }; stepAcc = 0; nextAmb = 0;
+    resetLight(); nextAmb = 0;
     arp([4, 6], .7, .25);
     setState('sky');
   });
 
   nextBtn.addEventListener('click', () => {
-    hideNext();
-    if (state === 'snap') {
-      setHint('');
-      setState('side');
-    } else if (state === 'side') {
-      setHint('');
-      setState('back');
-    } else if (state === 'back') {
-      p1.classList.remove('on'); p2.classList.remove('on'); p3.classList.remove('on');
-      S = { ...P.satStart }; T = { ...P.satStart }; prevS = { ...S }; stepAcc = 0;
-      setState('sky');
+    if (!nextBtn.classList.contains('on')) return;
+    nextBtn.classList.remove('on');
+    setHint('');
+    if (state === 'snap') setState('side');
+    else if (state === 'side') setState('back');
+    else {
+      [p1, p2, p3].forEach(el => el.classList.remove('on'));
+      if (state === 'back' && SEASON) setState('bye');
+      else {
+        resetLight(); setState('sky');
+        setTimeout(skyPoem, 1500);
+      }
     }
   });
 
