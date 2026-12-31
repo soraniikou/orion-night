@@ -69,13 +69,13 @@
 <canvas id="c" role="img" aria-label="Two distant lights in the night sky"></canvas>
 
 <div class="layer">
-  <button id="snd" class="snd" type="button" aria-pressed="true">Sound on</button>
+  <button id="snd" class="snd notranslate" type="button" translate="no" aria-pressed="true">Sound on</button>
   <section id="intro" class="pane fade on">
     <h1>The Best Seat</h1>
     <p id="greet"></p>
     <p class="lead">Two lights, impossibly far apart.<br>Let's place them side by side.</p>
     <button id="start" class="btn" type="button">Begin</button>
-    <p class="note">About 4 minutes.<br>Click and drag the light to bring it closer.</p>
+    <p class="note">Click and drag the light to bring it closer.</p>
   </section>
   <div id="dist" class="fade" aria-live="off"><span id="distNum"></span><span id="distSub"></span></div>
   <div id="poem"><p id="p1" class="fade"></p><p id="p2" class="fade"></p></div>
@@ -121,9 +121,9 @@
     (M >= 6 && M <= 8) ? 'A summer sky is waiting.' :
     (M >= 9 && M <= 11) ? 'An autumn sky is waiting.' : 'A winter sky is waiting.';
   distSub.textContent = `From Earth to ${CFG.FAR_NAME}`;
-  $('.note').innerHTML = `About 4 minutes.<br>${TOUCH
+  $('.note').textContent = TOUCH
     ? 'Touch and slide the light to bring it closer.'
-    : 'Click and drag the light to bring it closer.'}`;
+    : 'Click and drag the light to bring it closer.';
 
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const easeIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
