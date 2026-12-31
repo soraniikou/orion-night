@@ -33,6 +33,7 @@
   .btn.fade{pointer-events:none;}
   .btn.fade.on{pointer-events:auto;}
   #start{font-size:14px;padding:7.7px 22.4px;}
+  #next.once{font-size:16px;padding:8.8px 25.6px;}
   .snd{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 14px);z-index:10;pointer-events:auto;font:inherit;font-size:16px;color:var(--dim);
     background:none;border:1px solid rgba(154,165,207,.35);border-radius:999px;padding:6px 12px;cursor:pointer;transition:opacity .2s ease;}
   .snd.off{opacity:.6;}
@@ -55,6 +56,7 @@
     .note, .snd { font-size: 13px; }
     .btn { font-size: 16px; }
     #start { font-size: 11.2px; padding: 7.7px 22.4px; }
+    #next.once { font-size: 12.8px; padding: 8.8px 25.6px; }
     #distNum { font-size: calc(clamp(36px,10.5vw,58px) * .8); }
     #distSub { font-size: calc(clamp(17px,4.5vw,20px) * .8); }
     #p1 { font-size: calc(clamp(24px,6.6vw,38px) * .8); }
@@ -251,7 +253,10 @@
     ball(x, y, r, '#ffffff', '#c7d0ee');
   }
   function drawSaturn(x, y, r, gm = 1) {
-    glow(x, y, r * 6 * gm, '235,205,140', .26);
+    glow(x, y, r * 10 * gm, '235,205,140', .2);
+    glow(x, y, r * 5.5 * gm, '255,228,170', .34);
+    ctx.save();
+    ctx.filter = `blur(${Math.max(.8, Math.min(2.6, r * .1))}px)`;
     const rot = -.32;
     ctx.strokeStyle = 'rgba(230,200,138,.85)'; ctx.lineWidth = Math.max(1, r * .26);
     ctx.beginPath(); ctx.ellipse(x, y, r * 2.3, r * .75, rot, Math.PI, Math.PI * 2); ctx.stroke();
@@ -262,6 +267,7 @@
     ctx.arc(x, y, r, 0, Math.PI * 2, true);
     ctx.clip('evenodd');
     ctx.beginPath(); ctx.ellipse(x, y, r * 2.3, r * .75, rot, 0, Math.PI); ctx.stroke();
+    ctx.restore();
     ctx.restore();
   }
   function drawBg(t, mul) {
@@ -393,7 +399,11 @@
     if (!txt) return;
     hintTimer = setTimeout(() => { hint.textContent = txt; hint.classList.add('on'); }, 700);
   }
-  function showNext(txt) { nextBtn.textContent = txt; nextBtn.classList.add('on'); }
+  function showNext(txt) {
+    nextBtn.textContent = txt;
+    nextBtn.classList.toggle('once', txt === 'Once more');
+    nextBtn.classList.add('on');
+  }
   const fmtKm = v => {
     if (v >= 1e9) return (v / 1e9).toFixed(1) + ' billion km';
     if (v >= 1e6) { const x = v / 1e6; return (x >= 10 ? Math.round(x) : x.toFixed(1)) + ' million km'; }
