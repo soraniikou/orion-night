@@ -40,9 +40,10 @@
   #poem p{margin:0;}
   #p1{font-size:clamp(24px,6.6vw,38px);line-height:1.35;font-weight:500;color:var(--line);text-shadow:0 0 24px rgba(245,225,170,.25);}
   #poem #p2{margin-top:16px;font-size:clamp(18px,4.8vw,22px);line-height:1.55;color:var(--dim);}
-  #bottom{position:absolute;left:0;right:0;bottom:32px;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 28px;text-align:center;}
-  #hint{margin:0;min-height:1.8em;font-size:clamp(19px,5.2vw,23px);letter-spacing:.03em;line-height:1.55;transition-duration:.7s;}
+  #bottom{position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 28px 4px;text-align:center;}
+  #hint{margin:0;font-size:clamp(17px,4.6vw,21px);letter-spacing:.03em;line-height:1.55;transition-duration:.7s;}
   #p3{margin:0;font-size:clamp(20px,5.4vw,25px);line-height:1.55;color:var(--line);text-shadow:0 0 22px rgba(245,225,170,.22);}
+  #bottom .fade:not(.on){display:none;}
   @media (prefers-reduced-motion:reduce){.fade{transition-duration:.01s;}}
 </style>
 </head>
@@ -439,7 +440,7 @@
         drawSaturn(S.x, S.y + (H - S.y) * sink * .9, rr);
         ctx.restore();
         at('a', .5, () => { setHint(M === 12 ? 'Goodbye, old light.' : 'Goodbye, last year.'); arp([5, 3, 1, 0], .6, .6); });
-        at('b', 4.5, () => setHint(EVE && Y === 2026 ? 'Tonight in Tokyo, Saturn sets at 23:41.' : 'Thank you for this year.'));
+        at('b', 4.5, () => setHint(EVE && Y === 2026 ? 'Tonight in Japan, Saturn sets at 23:41.' : 'Thank you for this year.'));
         at('c', 9, () => { resetLight(); nextAmb = 0; setState('new'); });
         break;
       }
@@ -460,7 +461,7 @@
         ambient(t, 2.2, .5);
         at('p1', 1.2, () => { newPoem(); p1.classList.add('on'); });
         at('p2', 4, () => p2.classList.add('on'));
-        at('h', 8, () => setHint('Step into the new year, a little lighter.'));
+        at('h', 8, () => setHint('少し身軽な気持ちで新しい新年を迎えましょう'));
         at('nx', 11, () => showNext('Once more'));
         break;
     }
