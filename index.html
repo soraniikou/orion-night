@@ -349,26 +349,23 @@
   function drawSide(a, e, ph, pulse) {
     if (a <= 0) return;
     ctx.save(); ctx.globalAlpha = a;
-    const ex = W * .12, ey = H * .34, farX = W * .86, slope = .07;
-    const mx = ex + u * .155, my = ey + (mx - ex) * slope;
-    const startX = mx + u * .05;
+    const ex = W * .30, ey = H * .34, farX = W * .86, slope = .07;
+    const mx = ex - u * .155, my = ey + u * .01;
+    const startX = ex + u * .10;
     const sx = startX + (farX - startX) * e, sy = ey - (sx - ex) * slope;
     ctx.strokeStyle = 'rgba(245,233,200,.2)'; ctx.lineWidth = 1;
-    [1, -1].forEach(k => { ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(farX + 10, ey + k * (farX + 10 - ex) * slope); ctx.stroke(); });
+    ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(mx, my); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(farX + 10, ey - (farX + 10 - ex) * slope); ctx.stroke();
     const earthR = u * .024;
     glow(ex, ey, u * .08 * (1 + pulse * .8), '46,168,96', .26 + pulse * .28);
     ball(ex, ey, earthR, '#6FCF97', '#043D2E');
     drawMoon(mx, my, u * .028);
     drawSaturn(sx, sy, u * .02);
     ctx.font = `${Math.max(16, u * .046)}px ${FONT}`;
-    const hereW = ctx.measureText('Here').width;
-    const moonW = ctx.measureText(CFG.NEAR_NAME).width;
     const satW = ctx.measureText(CFG.FAR_NAME).width;
-    const nameY = Math.max(ey, my) + u * .10;
-    const moonX = Math.max(mx, ex + hereW / 2 + 12 + moonW / 2);
     const satNear = Math.hypot(sx - ex, sy - ey) < u * .34;
-    label('Here', ex, nameY);
-    label(CFG.NEAR_NAME, moonX, nameY);
+    label('Here', ex, ey + u * .10);
+    label(CFG.NEAR_NAME, mx, my + u * .10);
     label(CFG.FAR_NAME, satNear ? Math.max(sx, ex + earthR + satW / 2 + u * .08) : sx, satNear ? sy - u * .10 : sy - u * .06);
     if (ph >= 0 && ph < 1) {
       const px = sx + (ex - sx) * ph, py = sy + (ey - sy) * ph;
@@ -465,10 +462,8 @@
         drawOrion(clamp((tt - .4) / .8), Math.max(0, tt - .4));
         if (tt > 2) ambient(t, 2.8, .45);
         at('hd', .1, () => dist.classList.remove('on'));
-        at('t1', 1.4, () => { p1.textContent = 'Tonight, look south for Orion.'; p1.classList.add('on'); });
-        at('t2', 6.2, () => { p2.textContent = 'Some of this light left its star hundreds of years ago.'; p2.classList.add('on'); });
-        at('t3', 10.4, () => { p3.textContent = 'Far apart, yet together in our eyes.'; p3.classList.add('on'); });
-        at('nx', 13.2, () => showNext('Once more'));
+        at('t3', 2.0, () => { p3.textContent = 'Far apart, yet together in our eyes.'; p3.classList.add('on'); });
+        at('nx', 4.2, () => showNext('Once more'));
         break;
       }
     }
