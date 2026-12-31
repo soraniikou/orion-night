@@ -32,6 +32,7 @@
   .btn:focus-visible,.snd:focus-visible{outline:2px solid var(--gold);outline-offset:4px;}
   .btn.fade{pointer-events:none;}
   .btn.fade.on{pointer-events:auto;}
+  #start{font-size:14px;padding:7.7px 22.4px;}
   .snd{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 14px);z-index:10;pointer-events:auto;font:inherit;font-size:16px;color:var(--dim);
     background:none;border:1px solid rgba(154,165,207,.35);border-radius:999px;padding:6px 12px;cursor:pointer;transition:opacity .2s ease;}
   .snd.off{opacity:.6;}
@@ -53,6 +54,7 @@
     .lead { font-size: calc(clamp(20px,5.2vw,24px) * .8); }
     .note, .snd { font-size: 13px; }
     .btn { font-size: 16px; }
+    #start { font-size: 11.2px; padding: 7.7px 22.4px; }
     #distNum { font-size: calc(clamp(36px,10.5vw,58px) * .8); }
     #distSub { font-size: calc(clamp(17px,4.5vw,20px) * .8); }
     #p1 { font-size: calc(clamp(24px,6.6vw,38px) * .8); }
@@ -73,7 +75,7 @@
     <p id="greet"></p>
     <p class="lead">Two lights, impossibly far apart.<br>Let's place them side by side.</p>
     <button id="start" class="btn" type="button">Begin</button>
-    <p class="note">Sound on. About 4 minutes.<br>Click and drag the light to bring it closer.</p>
+    <p class="note">About 4 minutes.<br>Click and drag the light to bring it closer.</p>
   </section>
   <div id="dist" class="fade" aria-live="off"><span id="distNum"></span><span id="distSub"></span></div>
   <div id="poem"><p id="p1" class="fade"></p><p id="p2" class="fade"></p></div>
@@ -119,7 +121,7 @@
     (M >= 6 && M <= 8) ? 'A summer sky is waiting.' :
     (M >= 9 && M <= 11) ? 'An autumn sky is waiting.' : 'A winter sky is waiting.';
   distSub.textContent = `From Earth to ${CFG.FAR_NAME}`;
-  $('.note').innerHTML = `Sound on. About 4 minutes.<br>${TOUCH
+  $('.note').innerHTML = `About 4 minutes.<br>${TOUCH
     ? 'Touch and slide the light to bring it closer.'
     : 'Click and drag the light to bring it closer.'}`;
 
@@ -302,21 +304,19 @@
       { x: -5.8, y: 8.4, r: .8, rgb: '200,220,255', ga: .32 },
       { x: 7.2, y: 8.8, r: 1.4, rgb: '190,220,255', ga: .55 }
     ].map(st => ({ ...st, px: ox + st.x * s, py: oy + st.y * s, pr: Math.max(1.6, st.r * s * .28) }));
-    return { ox, oy, stars, lines: [[0, 1], [0, 4], [1, 2], [4, 3], [3, 2], [4, 5], [2, 6], [5, 6]] };
+    return { stars, lines: [[0, 1], [0, 4], [1, 2], [4, 3], [3, 2], [4, 5], [2, 6], [5, 6]] };
   }
   function drawOrion(a, tt) {
     if (a <= 0) return;
-    const { ox, oy, stars, lines } = orionLayout();
+    const { stars, lines } = orionLayout();
     const starDt = reduce ? 0 : .55, lineT0 = reduce ? 0 : stars.length * starDt + .4, lineDur = reduce ? 0 : 3.2;
-    const rotP = reduce ? 0 : clamp((tt - (lineT0 + lineDur)) / 40);
-    const ang = rotP >= 1 ? 0 : rotP * Math.PI * 2;
     ctx.save(); ctx.globalAlpha = a;
-    ctx.translate(ox, oy); ctx.rotate(ang); ctx.translate(-ox, -oy);
     stars.forEach((st, i) => {
       const lit = reduce ? 1 : clamp((tt - i * starDt) / .45);
       if (lit <= 0) return;
-      ctx.save(); ctx.globalAlpha = a * lit;
-      glow(st.px, st.py, st.pr * 7, st.rgb, st.ga);
+      const tw = reduce ? 1 : .86 + .14 * Math.sin(tt * 1.15 + i * 1.7);
+      ctx.save(); ctx.globalAlpha = a * lit * tw;
+      glow(st.px, st.py, st.pr * 7 * (.92 + .08 * tw), st.rgb, st.ga);
       ctx.fillStyle = `rgb(${st.rgb})`;
       ctx.beginPath(); ctx.arc(st.px, st.py, st.pr, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
